@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fraud Shipments Detection</title>
+  <link rel="stylesheet" href="final_styles.css" />
+</head>
+<body>
+  <div class="dashboard-background">
+    <div class="background-pattern"></div>
+  </div>
+  
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">🛡️</div>
+          <span class="logo-text">FraudGuard</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="final_index.html" class="nav-link">
+              <span class="nav-icon">📊</span>
+              <span class="nav-text">Dashboard</span>
+            </a>
+          </li>
+          <!-- <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">🔍</span>
+              <span class="nav-text">Detection</span>
+            </a>
+          </li> -->
+          <li class="nav-item active">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">📈</span>
+              <span class="nav-text">Analytics</span>
+            </a>
+          </li>
+          <!-- <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">🚨</span>
+              <span class="nav-text">Alerts</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">📋</span>
+              <span class="nav-text">Reports</span>
+            </a>
+          </li> -->
+        </ul>
+      </nav>
+      
+      <!-- <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar">👤</div>
+          <div class="user-info">
+            <span class="user-name">Admin</span>
+            <span class="user-role">Analyst</span>
+          </div>
+        </div>
+      </div> -->
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <!-- <header class="main-header">
+        <div class="header-left">
+          <h1 class="page-title">Fraud Detection Dashboard</h1>
+          <p class="page-subtitle">Monitor and analyze shipment anomalies in real-time</p>
+        </div>
+        <div class="header-right">
+          <div class="stats-quick">
+            <div class="stat-item">
+              <span class="stat-label">Status</span>
+              <span class="stat-value online">Online</span>
+            </div>
+          </div>
+        </div>
+      </header> -->
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Charts Card (Replaced Upload Block) -->
+        <div class="dashboard-card charts-card">
+          <div class="card-header">
+            <div class="card-header-content">
+              <h3 class="card-title">
+                <span class="card-icon">📈</span>
+                Analytics & Visualizations
+              </h3>
+              <div id="chartsLoading" class="charts-loading" style="display:none;">
+                <div class="spinner-small"></div>
+                <span>Loading visualizations...</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card-content">
+            <div id="chartsContainer" class="charts-container">
+              <div id="chartPlaceholder" class="chart-placeholder" aria-live="polite">
+                <div class="chart-placeholder-content">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M3 3V21H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9 9L12.5 5.5L16 10L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <h4>Ready for Analysis</h4>
+                  <p>Upload your data to generate insightful visualizations and detect anomalies</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Loading Indicator -->
+    <div id="loading" class="loading-overlay" aria-live="polite" style="display:none;">
+      <div class="loading-content">
+        <div class="spinner"></div>
+        <h3 class="loading-title">Processing Your Data</h3>
+        <p class="loading-text">Analyzing patterns and detecting anomalies... ⏳</p>
+        <div class="loading-progress">
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fraud Detection Dashboard - Charts Only
+    document.addEventListener('DOMContentLoaded', function() {
+        const chartsContainer = document.getElementById('chartsContainer');
+        const chartPlaceholder = document.getElementById('chartPlaceholder');
+        const chartsLoading = document.getElementById('chartsLoading');
+        const loading = document.getElementById('loading');
+
+        async function loadCharts() {
+            try {
+                console.log('Loading charts from results folder...');
+                chartsContainer.innerHTML = '';
+
+                // Specific chart filenames
+                const specificChartNames = [
+                    'anomaly_scatter.png',
+                    'delivery_time_dist.png'
+                ];
+
+                // Common chart filenames
+                const commonChartNames = [
+                    'fraud_analysis.png',
+                    'isolation_scores.png', 
+                    'anomaly_distribution.png',
+                    'fraud_detection_plot.png',
+                    'results_visualization.png',
+                    'analysis_chart.png'
+                ];
+
+                const allChartNames = [...specificChartNames, ...commonChartNames];
+                const chartsGrid = document.createElement('div');
+                chartsGrid.className = 'charts-grid';
+                let chartsLoaded = 0;
+
+                for (const chartName of allChartNames) {
+                    const chartUrl = `./results/${chartName}`;
+                    const exists = await checkImageExists(chartUrl);
+
+                    if (exists) {
+                        const chartItem = createChartItem(chartUrl, getChartTitle(chartName));
+                        chartsGrid.appendChild(chartItem);
+                        chartsLoaded++;
+                    }
+                }
+
+                if (chartsLoaded > 0) {
+                    chartsContainer.appendChild(chartsGrid);
+                } else {
+                    chartsContainer.innerHTML = `
+                        <div class="chart-placeholder">
+                            <div class="chart-placeholder-content">
+                                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 3V21H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9 9L12.5 5.5L16 10L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <h4>No Charts Found</h4>
+                                <p>Upload data first to generate visualizations.</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading charts:', error);
+                chartsContainer.innerHTML = `
+                    <div class="chart-placeholder">
+                        <div class="chart-placeholder-content">
+                            <h4>Error</h4>
+                            <p>Failed to load charts. Please check results folder.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function checkImageExists(url) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = url;
+            });
+        }
+
+        function createChartItem(imageUrl, title) {
+            const chartItem = document.createElement('div');
+            chartItem.className = 'chart-item';
+
+            chartItem.innerHTML = `
+                <div class="chart-header">
+                    <h4 class="chart-title">${title}</h4>
+                </div>
+                <div class="chart-image-container">
+                    <img src="${imageUrl}" alt="${title}" class="chart-image" loading="lazy">
+                </div>
+            `;
+            return chartItem;
+        }
+
+        function getChartTitle(filename) {
+            const titleMap = {
+                'anomaly_scatter.png': 'Anomaly Scatter Plot',
+                'delivery_time_dist.png': 'Delivery Time Distribution',
+                'fraud_analysis.png': 'Fraud Analysis Overview',
+                'isolation_scores.png': 'Isolation Scores Distribution', 
+                'anomaly_distribution.png': 'Anomaly Distribution',
+                'fraud_detection_plot.png': 'Fraud Detection Results',
+                'results_visualization.png': 'Analysis Results',
+                'analysis_chart.png': 'Data Analysis Chart'
+            };
+            return titleMap[filename] || filename.replace(/\.[^/.]+$/, "").replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        // Auto-load charts on page load
+        loadCharts();
+    });
+  </script>
+</body>
+</html>
